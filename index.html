@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HMS Voyager - Cloud-first Hospital Management System for African hospitals. Patient management, EMR, billing, and analytics in one secure platform.">
+  <meta name="keywords" content="hospital management system, EMR, healthcare software, hospital billing, patient management, healthcare analytics">
+  <meta name="author" content="HMS Voyager">
+  <meta property="og:title" content="HMS Voyager - Hospital Management System">
+  <meta property="og:description" content="Cloud-first Hospital Management System delivering measurable impact in weeks.">
+  <meta property="og:type" content="website">
+  <title>Hospital Management System | Executive Overview</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <style>
+    :root {
+      --bg: #0b1526;
+      --bg-alt: #111e33;
+      --primary: #4ed0d1;
+      --secondary: #8f9bff;
+      --accent: #fcb15c;
+      --text: #e9f3ff;
+      --muted: #97a6c3;
+      --card-bg: rgba(18, 32, 52, 0.85);
+      --border: rgba(78, 208, 209, 0.15);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, rgba(11, 21, 38, 0.95), rgba(17, 30, 51, 0.95)), url("https://images.unsplash.com/photo-1580281658629-33f345191684?auto=format&fit=crop&w=1600&q=80") center/cover fixed;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      backdrop-filter: blur(12px);
+      background-color: rgba(11, 21, 38, 0.65);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      left: 0;
+      padding: 18px 6vw;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      align-items: center;
+      display: flex;
+      gap: 32px;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 8px 12px;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    .logo {
+      align-items: center;
+      color: var(--primary);
+      display: flex;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+      border: none;
+      color: var(--bg);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-button:hover {
+      box-shadow: 0 10px 30px rgba(78, 208, 209, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      align-items: center;
+      display: grid;
+      gap: 48px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 120px 6vw 80px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top right, rgba(142, 155, 255, 0.3), transparent 55%), var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(11, 21, 38, 0.45);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      background: linear-gradient(120deg, rgba(78, 208, 209, 0.25), rgba(252, 177, 92, 0.2));
+      content: "";
+      height: 160px;
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 160px;
+      filter: blur(30px);
+    }
+
+    .stats-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .stat-card h3 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .section {
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 80px 6vw;
+    }
+
+    .section h2 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .features-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      transition: transform 0.25s ease, border 0.25s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(142, 155, 255, 0.6);
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      align-items: center;
+      background: linear-gradient(135deg, rgba(78, 208, 209, 0.3), rgba(143, 155, 255, 0.3));
+      border-radius: 14px;
+      color: var(--primary);
+      display: inline-flex;
+      font-size: 1.4rem;
+      height: 48px;
+      justify-content: center;
+      margin-bottom: 18px;
+      width: 48px;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .roadmap-card {
+      background: rgba(17, 30, 51, 0.85);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+
+    .roadmap-card h3 {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .roadmap-card span {
+      color: var(--accent);
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .security-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .security-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .contact-form {
+      background: var(--card-bg);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      color: var(--text);
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 12px 16px;
+      transition: border-color 0.3s ease, background 0.3s ease;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group .error {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-group.error input,
+    .form-group.error textarea,
+    .form-group.error select {
+      border-color: #ff6b6b;
+    }
+
+    .form-group.error .error {
+      display: block;
+    }
+
+    .form-submit {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 999px;
+      color: var(--bg);
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+
+    .form-submit:hover {
+      box-shadow: 0 10px 30px rgba(78, 208, 209, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-success {
+      background: rgba(78, 208, 209, 0.1);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      color: var(--primary);
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .form-success.active {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: 60px;
+      padding: 40px 6vw 60px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        padding: 16px 5vw;
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+      .mobile-menu-toggle {
+        display: block;
+      }
+      .cta-button {
+        display: none;
+      }
+      .mobile-menu .cta-button {
+        display: block;
+        text-align: center;
+      }
+      .hero {
+        padding-top: 80px;
+      }
+      .hero-card {
+        order: -1;
+      }
+      .contact-form {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="#">HMS Voyager</a>
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="mobile-menu" id="mobileMenu">
+        <a class="cta-button" href="#contact">Book Executive Demo</a>
+      </div>
+      <a class="cta-button" href="#contact" id="desktopCta">Book Executive Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Hospital operations, reimagined for efficiency and patient delight.</h1>
+        <p>Our cloud-first Hospital Management System brings registration, EMR, billing, and analytics into a single secure platform, delivering measurable impact in weeks — even in low-connectivity environments.</p>
+        <a class="cta-button" href="#mvp">Explore HMS Core</a>
+      </div>
+      <div class="hero-card">
+        <h3>Executive Snapshot</h3>
+        <p>Built for African hospitals navigating bandwidth, compliance, and growth constraints.</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>60%</h3>
+            <p>Target reduction in registration-to-consult time.</p>
+          </div>
+          <div class="stat-card">
+            <h3>99.5%</h3>
+            <p>Cloud + hybrid uptime backed by resilient architecture.</p>
+          </div>
+          <div class="stat-card">
+            <h3>80%</h3>
+            <p>Billing accuracy via automated claims validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mvp">
+      <h2>MVP Focus: HMS Core</h2>
+      <p>Launch the critical modules that deliver rapid ROI within 3–4 months, ensuring frontline teams adopt digital workflows without friction.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🩺</div>
+          <h3>Patient & EMR</h3>
+          <p>Unified patient profiles, biometric-ready IDs, and structured clinical notes with audit-ready history.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📆</div>
+          <h3>Smart Queueing</h3>
+          <p>Real-time triage, queue dashboards, and proactive notifications to slash waiting times.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Billing Automation</h3>
+          <p>Integrated invoices, payment gateway support, and HMO workflows with fraud-resistant validation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Executive Dashboards</h3>
+          <p>KPI snapshots for patient throughput, revenue, clinician adoption, and service quality.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Roadmap to Enterprise Scale</h2>
+      <p>Rollout follows a phased plan balancing quick wins with strategic initiatives for telemedicine, analytics, and public health collaboration.</p>
+      <div class="roadmap">
+        <div class="roadmap-card">
+          <span>Phase 1 · 0–3 months</span>
+          <h3>HMS Core</h3>
+          <p>Registration, EMR, queue management, billing, and executive analytics.</p>
+        </div>
+        <div class="roadmap-card">
+          <span>Phase 2 · 3–6 months</span>
+          <h3>HMS Plus</h3>
+          <p>Pharmacy, lab, HR, inventory, and supply-chain intelligence.</p>
+        </div>
+        <div class="roadmap-card">
+          <span>Phase 3 · 6–9 months</span>
+          <h3>HMS Enterprise</h3>
+          <p>Telemedicine, disease registries, advanced analytics, and IoT integrations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Security & Compliance by Design</h2>
+      <p>Regulatory alignment with NDPR, GDPR, and HIPAA-equivalent frameworks ensures trust with patients, partners, and governments.</p>
+      <div class="security-grid">
+        <div class="security-card">
+          <h3>Granular Access Control</h3>
+          <p>Role and attribute-based policies with MFA and continuous session monitoring.</p>
+        </div>
+        <div class="security-card">
+          <h3>Data Protection</h3>
+          <p>End-to-end encryption, immutable audit trails, and automated backups with DR drills.</p>
+        </div>
+        <div class="security-card">
+          <h3>Compliance Ops</h3>
+          <p>Consent management, incident response playbooks, and annual independent audits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Ready to transform your hospital?</h2>
+      <p>Partner with our team to deliver safer care, empowered staff, and stronger financial outcomes across your network.</p>
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required>
+            <span class="error">Please enter your full name</span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error">Please enter a valid email address</span>
+          </div>
+          <div class="form-group">
+            <label for="organization">Hospital/Organization *</label>
+            <input type="text" id="organization" name="organization" required>
+            <span class="error">Please enter your organization name</span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <div class="form-group">
+            <label for="interest">Primary Interest *</label>
+            <select id="interest" name="interest" required>
+              <option value="">Select an option</option>
+              <option value="demo">Schedule a Demo</option>
+              <option value="pricing">Pricing Information</option>
+              <option value="partnership">Partnership Opportunities</option>
+              <option value="support">Technical Support</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error">Please select your primary interest</span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required></textarea>
+            <span class="error">Please enter your message</span>
+          </div>
+          <button type="submit" class="form-submit">Schedule Strategy Session</button>
+          <div class="form-success" id="formSuccess">
+            Thank you! We'll be in touch shortly to schedule your strategy session.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 HMS Voyager · Secure, Interoperable, Human-centered Health Systems</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuToggle && mobileMenu) {
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        mobileMenuToggle.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href !== '') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+
+            // Close mobile menu if open
+            if (mobileMenu && mobileMenu.classList.contains('active')) {
+              mobileMenu.classList.remove('active');
+              mobileMenuToggle.textContent = '☰';
+            }
+          }
+        }
+      });
+    });
+
+    // Form validation and submission
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Remove previous error states
+        const formGroups = contactForm.querySelectorAll('.form-group');
+        formGroups.forEach(group => group.classList.remove('error'));
+        formSuccess.classList.remove('active');
+
+        // Validate form
+        let isValid = true;
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const organization = document.getElementById('organization');
+        const interest = document.getElementById('interest');
+        const message = document.getElementById('message');
+
+        // Validate name
+        if (!name.value.trim()) {
+          name.closest('.form-group').classList.add('error');
+          isValid = false;
+        }
+
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim() || !emailRegex.test(email.value)) {
+          email.closest('.form-group').classList.add('error');
+          isValid = false;
+        }
+
+        // Validate organization
+        if (!organization.value.trim()) {
+          organization.closest('.form-group').classList.add('error');
+          isValid = false;
+        }
+
+        // Validate interest
+        if (!interest.value) {
+          interest.closest('.form-group').classList.add('error');
+          isValid = false;
+        }
+
+        // Validate message
+        if (!message.value.trim()) {
+          message.closest('.form-group').classList.add('error');
+          isValid = false;
+        }
+
+        if (isValid) {
+          // Disable submit button
+          const submitButton = contactForm.querySelector('.form-submit');
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending...';
+
+          // Simulate form submission (replace with actual API call)
+          setTimeout(() => {
+            // Show success message
+            formSuccess.classList.add('active');
+            contactForm.reset();
+            
+            // Reset submit button
+            submitButton.disabled = false;
+            submitButton.textContent = 'Schedule Strategy Session';
+
+            // Scroll to success message
+            formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+              formSuccess.classList.remove('active');
+            }, 5000);
+          }, 1000);
+
+          // In production, you would send the form data to your backend:
+          // const formData = new FormData(contactForm);
+          // fetch('/api/contact', {
+          //   method: 'POST',
+          //   body: formData
+          // }).then(response => response.json())
+          //   .then(data => {
+          //     formSuccess.classList.add('active');
+          //     contactForm.reset();
+          //   })
+          //   .catch(error => {
+          //     console.error('Error:', error);
+          //   });
+        } else {
+          // Scroll to first error
+          const firstError = contactForm.querySelector('.form-group.error');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      // Real-time validation
+      const inputs = contactForm.querySelectorAll('input, textarea, select');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          const formGroup = this.closest('.form-group');
+          if (this.hasAttribute('required') && !this.value.trim()) {
+            formGroup.classList.add('error');
+          } else if (this.type === 'email' && this.value) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value)) {
+              formGroup.classList.add('error');
+            } else {
+              formGroup.classList.remove('error');
+            }
+          } else {
+            formGroup.classList.remove('error');
+          }
+        });
+
+        input.addEventListener('input', function() {
+          const formGroup = this.closest('.form-group');
+          if (formGroup.classList.contains('error') && this.value.trim()) {
+            if (this.type === 'email' && this.value) {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (emailRegex.test(this.value)) {
+                formGroup.classList.remove('error');
+              }
+            } else if (this.type !== 'email') {
+              formGroup.classList.remove('error');
+            }
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
+
+

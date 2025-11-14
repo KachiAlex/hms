@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HMS Voyager Admin Dashboard - Multi-tenant Management">
+  <title>Admin Dashboard | HMS Voyager</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Header -->
+    <header class="main-header">
+      <div class="header-content">
+        <div class="header-left">
+          <h1 class="logo">🏥 HMS Admin</h1>
+          <p class="subtitle">Multi-Tenant Management</p>
+        </div>
+        <div class="header-right">
+          <a href="../index.html" class="back-link">← Back to Site</a>
+        </div>
+      </div>
+      
+      <!-- Horizontal Navigation -->
+      <nav class="horizontal-nav">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#tenants" class="nav-item" data-view="tenants">
+          <span class="nav-icon">🏢</span>
+          <span>Tenants</span>
+        </a>
+        <a href="#users" class="nav-item" data-view="users">
+          <span class="nav-icon">👥</span>
+          <span>Users</span>
+        </a>
+        <a href="#patients" class="nav-item" data-view="patients">
+          <span class="nav-icon">👤</span>
+          <span>Patients</span>
+        </a>
+        <a href="#appointments" class="nav-item" data-view="appointments">
+          <span class="nav-icon">📅</span>
+          <span>Appointments</span>
+        </a>
+        <a href="#billing" class="nav-item" data-view="billing">
+          <span class="nav-icon">💳</span>
+          <span>Billing</span>
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h2 class="page-title" id="pageTitle">Dashboard</h2>
+        <p class="page-subtitle" id="pageSubtitle">Overview of your platform</p>
+      </div>
+
+      <!-- Dashboard View -->
+      <div class="view-content" id="dashboardView">
+        <div class="stats-strips">
+          <div class="stat-strip" style="background: rgba(78, 208, 209, 0.15);">
+            <div class="stat-strip-content">
+              <div class="stat-strip-left">
+                <div class="stat-strip-icon">👤</div>
+                <div class="stat-strip-info">
+                  <span class="stat-strip-label">Admin User</span>
+                  <span class="stat-strip-value">A</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-strip" style="background: rgba(143, 155, 255, 0.15);">
+            <div class="stat-strip-content">
+              <div class="stat-strip-left">
+                <div class="stat-strip-icon">✅</div>
+                <div class="stat-strip-info">
+                  <span class="stat-strip-label">Total Tenants</span>
+                  <span class="stat-strip-value" id="totalTenantsStrip">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-strip" style="background: rgba(252, 177, 92, 0.15);">
+            <div class="stat-strip-content">
+              <div class="stat-strip-left">
+                <div class="stat-strip-icon">👥</div>
+                <div class="stat-strip-info">
+                  <span class="stat-strip-label">Active Tenants</span>
+                  <span class="stat-strip-value" id="activeTenants">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-strip" style="background: rgba(255, 107, 107, 0.15);">
+            <div class="stat-strip-content">
+              <div class="stat-strip-left">
+                <div class="stat-strip-icon">👥</div>
+                <div class="stat-strip-info">
+                  <span class="stat-strip-label">Total Users</span>
+                  <span class="stat-strip-value" id="totalUsers">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-strip" style="background: rgba(78, 208, 209, 0.15);">
+            <div class="stat-strip-content">
+              <div class="stat-strip-left">
+                <div class="stat-strip-icon">⏸️</div>
+                <div class="stat-strip-info">
+                  <span class="stat-strip-label">Inactive Tenants</span>
+                  <span class="stat-strip-value" id="inactiveTenants">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <h3>Recent Tenants</h3>
+          <div class="activity-list" id="recentTenants">
+            <p class="empty-state">No tenants yet. Create your first tenant to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenants View -->
+      <div class="view-content hidden" id="tenantsView">
+        <div class="view-header">
+          <div class="search-filter-bar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="tenantSearch" placeholder="Search tenants by name, domain, or email...">
+            </div>
+            <div class="filter-group">
+              <select id="statusFilter" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="createTenantBtn">
+              <span>+</span> Create Tenant
+            </button>
+          </div>
+        </div>
+
+        <div class="tenants-table-container">
+          <table class="tenants-table">
+            <thead>
+              <tr>
+                <th>Tenant Name</th>
+                <th>Domain</th>
+                <th>Contact Email</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Users</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tenantsTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">No tenants found. Create your first tenant to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users View -->
+      <div class="view-content hidden" id="usersView">
+        <div class="view-header">
+          <div class="search-filter-bar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="userSearch" placeholder="Search users by name, email, or role...">
+            </div>
+            <div class="filter-group">
+              <select id="userRoleFilter" class="filter-select">
+                <option value="all">All Roles</option>
+                <option value="admin">Admin</option>
+                <option value="manager">Manager</option>
+                <option value="staff">Staff</option>
+                <option value="viewer">Viewer</option>
+              </select>
+              <select id="userTenantFilter" class="filter-select">
+                <option value="all">All Tenants</option>
+              </select>
+              <select id="userStatusFilter" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="createUserBtn">
+              <span>+</span> Create User
+            </button>
+          </div>
+        </div>
+
+        <div class="tenants-table-container">
+          <table class="tenants-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Tenant</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">No users found. Create your first user to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Patients View -->
+      <div class="view-content hidden" id="patientsView">
+        <div class="view-header">
+          <div class="search-filter-bar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="patientSearch" placeholder="Search by name, patient ID, phone, or email...">
+            </div>
+            <div class="filter-group">
+              <select id="patientGenderFilter" class="filter-select">
+                <option value="all">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+              <select id="patientStatusFilter" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="createPatientBtn">
+              <span>+</span> Register Patient
+            </button>
+          </div>
+        </div>
+
+        <div class="tenants-table-container">
+          <table class="tenants-table">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Date of Birth</th>
+                <th>Phone</th>
+                <th>Last Visit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">No patients found. Register your first patient to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Appointments View -->
+      <div class="view-content hidden" id="appointmentsView">
+        <div class="view-header">
+          <div class="search-filter-bar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="appointmentSearch" placeholder="Search by patient name, ID, or doctor...">
+            </div>
+            <div class="filter-group">
+              <select id="appointmentStatusFilter" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <input type="date" id="appointmentDateFilter" class="filter-select">
+            </div>
+            <button class="btn btn-primary" id="createAppointmentBtn">
+              <span>+</span> New Appointment
+            </button>
+          </div>
+        </div>
+
+        <div class="appointments-grid">
+          <div class="queue-section">
+            <h3>Queue Management</h3>
+            <div class="queue-list" id="queueList">
+              <p class="empty-state">No patients in queue</p>
+            </div>
+          </div>
+          <div class="appointments-table-container">
+            <table class="tenants-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsTableBody">
+                <tr>
+                  <td colspan="6" class="empty-state">No appointments found. Create your first appointment.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Billing View -->
+      <div class="view-content hidden" id="billingView">
+        <div class="view-header">
+          <div class="search-filter-bar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="billingSearch" placeholder="Search by invoice number, patient name...">
+            </div>
+            <div class="filter-group">
+              <select id="billingStatusFilter" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="partial">Partial</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="createInvoiceBtn">
+              <span>+</span> Create Invoice
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom: 24px;">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(78, 208, 209, 0.2);">💰</div>
+            <div class="stat-info">
+              <h3 id="totalRevenue">₦0</h3>
+              <p>Total Revenue</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(143, 155, 255, 0.2);">✅</div>
+            <div class="stat-info">
+              <h3 id="paidInvoices">0</h3>
+              <p>Paid Invoices</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(255, 107, 107, 0.2);">⏳</div>
+            <div class="stat-info">
+              <h3 id="pendingInvoices">0</h3>
+              <p>Pending</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(252, 177, 92, 0.2);">📊</div>
+            <div class="stat-info">
+              <h3 id="overdueInvoices">0</h3>
+              <p>Overdue</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tenants-table-container">
+          <table class="tenants-table">
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Payment Method</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="billingTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">No invoices found. Create your first invoice.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settings View -->
+      <div class="view-content hidden" id="settingsView">
+        <div class="coming-soon">
+          <h3>⚙️ Settings</h3>
+          <p>Platform settings coming soon...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create/Edit Tenant Modal -->
+  <div class="modal" id="tenantModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create New Tenant</h3>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <form id="tenantForm">
+        <div class="form-group">
+          <label for="tenantName">Tenant Name *</label>
+          <input type="text" id="tenantName" name="name" required placeholder="e.g., General Hospital Lagos">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="tenantDomain">Domain/Subdomain *</label>
+          <div class="input-with-suffix">
+            <input type="text" id="tenantDomain" name="domain" required placeholder="general-hospital">
+            <span class="input-suffix">.hmsvoyager.com</span>
+          </div>
+          <span class="error-message"></span>
+          <small class="form-hint">Only lowercase letters, numbers, and hyphens allowed</small>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Contact Email *</label>
+          <input type="email" id="contactEmail" name="email" required placeholder="admin@hospital.com">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contactPhone">Contact Phone</label>
+          <input type="tel" id="contactPhone" name="phone" placeholder="+234 123 456 7890">
+        </div>
+
+        <div class="form-group" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 16px; font-size: 1rem;">Admin Account Setup</h4>
+          <small class="form-hint" style="display: block; margin-bottom: 16px;">Create the initial admin user for this tenant</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adminFirstName">Admin First Name *</label>
+            <input type="text" id="adminFirstName" name="adminFirstName" required placeholder="John">
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="adminLastName">Admin Last Name *</label>
+            <input type="text" id="adminLastName" name="adminLastName" required placeholder="Doe">
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="adminUsername">Admin Username *</label>
+          <input type="text" id="adminUsername" name="adminUsername" required placeholder="johndoe">
+          <span class="error-message"></span>
+          <small class="form-hint">Username for login (lowercase, no spaces)</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adminPassword">Admin Password *</label>
+            <input type="password" id="adminPassword" name="adminPassword" required placeholder="Minimum 8 characters">
+            <span class="error-message"></span>
+            <small class="form-hint">Minimum 8 characters</small>
+          </div>
+          <div class="form-group">
+            <label for="adminPasswordConfirm">Confirm Password *</label>
+            <input type="password" id="adminPasswordConfirm" name="adminPasswordConfirm" required placeholder="Re-enter password">
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tenantStatus">Status *</label>
+            <select id="tenantStatus" name="status" required>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="planType">Plan Type *</label>
+            <select id="planType" name="plan" required>
+              <option value="basic">Basic</option>
+              <option value="professional">Professional</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tenantAddress">Address</label>
+          <textarea id="tenantAddress" name="address" rows="3" placeholder="Hospital address..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="tenantNotes">Notes</label>
+          <textarea id="tenantNotes" name="notes" rows="3" placeholder="Additional notes about this tenant..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Create Tenant</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tenant Details Modal -->
+  <div class="modal" id="tenantDetailsModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="detailsModalTitle">Tenant Details</h3>
+        <button class="modal-close" id="closeDetailsModal">&times;</button>
+      </div>
+      <div class="tenant-details" id="tenantDetailsContent">
+        <!-- Details will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>Confirm Deletion</h3>
+        <button class="modal-close" id="closeDeleteModal">&times;</button>
+      </div>
+      <div class="delete-confirmation">
+        <p>Are you sure you want to delete <strong id="deleteTenantName"></strong>?</p>
+        <p class="warning-text">This action cannot be undone. All data associated with this tenant will be permanently deleted.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Tenant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit User Modal -->
+  <div class="modal" id="userModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Create New User</h3>
+        <button class="modal-close" id="closeUserModal">&times;</button>
+      </div>
+      <form id="userForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userFirstName">First Name *</label>
+            <input type="text" id="userFirstName" name="firstName" required placeholder="John">
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="userLastName">Last Name *</label>
+            <input type="text" id="userLastName" name="lastName" required placeholder="Doe">
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userEmail">Email Address *</label>
+          <input type="email" id="userEmail" name="email" required placeholder="john.doe@hospital.com">
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="userPhone">Phone Number</label>
+          <input type="tel" id="userPhone" name="phone" placeholder="+234 123 456 7890">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userRole">Role *</label>
+            <select id="userRole" name="role" required>
+              <option value="">Select Role</option>
+              <option value="admin">Admin</option>
+              <option value="manager">Manager</option>
+              <option value="staff">Staff</option>
+              <option value="viewer">Viewer</option>
+            </select>
+            <span class="error-message"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="userTenant">Tenant *</label>
+            <select id="userTenant" name="tenantId" required>
+              <option value="">Select Tenant</option>
+            </select>
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userStatus">Status *</label>
+            <select id="userStatus" name="status" required>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="userDepartment">Department</label>
+            <input type="text" id="userDepartment" name="department" placeholder="e.g., Cardiology">
+          </div>
+        </div>
+
+        <div class="form-group" id="passwordGroup">
+          <label for="userPassword">Password *</label>
+          <input type="password" id="userPassword" name="password" placeholder="Minimum 8 characters">
+          <span class="error-message"></span>
+          <small class="form-hint">Leave blank when editing to keep current password</small>
+        </div>
+
+        <div class="form-group">
+          <label for="userNotes">Notes</label>
+          <textarea id="userNotes" name="notes" rows="3" placeholder="Additional notes about this user..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelUserBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitUserBtn">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Details Modal -->
+  <div class="modal" id="userDetailsModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="userDetailsModalTitle">User Details</h3>
+        <button class="modal-close" id="closeUserDetailsModal">&times;</button>
+      </div>
+      <div class="tenant-details" id="userDetailsContent">
+        <!-- Details will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete User Confirmation Modal -->
+  <div class="modal" id="deleteUserModal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>Confirm User Deletion</h3>
+        <button class="modal-close" id="closeDeleteUserModal">&times;</button>
+      </div>
+      <div class="delete-confirmation">
+        <p>Are you sure you want to delete user <strong id="deleteUserName"></strong>?</p>
+        <p class="warning-text">This action cannot be undone. The user will lose access to the platform immediately.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelDeleteUserBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteUserBtn">Delete User</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Patient Modal -->
+  <div class="modal" id="patientModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="patientModalTitle">Register New Patient</h3>
+        <button class="modal-close" id="closePatientModal">&times;</button>
+      </div>
+      <form id="patientForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientFirstName">First Name *</label>
+            <input type="text" id="patientFirstName" name="firstName" required placeholder="John">
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientLastName">Last Name *</label>
+            <input type="text" id="patientLastName" name="lastName" required placeholder="Doe">
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientDateOfBirth">Date of Birth *</label>
+            <input type="date" id="patientDateOfBirth" name="dateOfBirth" required>
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientGender">Gender *</label>
+            <select id="patientGender" name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientPhone">Phone Number *</label>
+            <input type="tel" id="patientPhone" name="phone" required placeholder="+234 123 456 7890">
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientEmail">Email Address</label>
+            <input type="email" id="patientEmail" name="email" placeholder="john.doe@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patientAddress">Address</label>
+          <textarea id="patientAddress" name="address" rows="3" placeholder="Street address, City, State..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientBloodGroup">Blood Group</label>
+            <select id="patientBloodGroup" name="bloodGroup">
+              <option value="">Select Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="patientStatus">Status *</label>
+            <select id="patientStatus" name="status" required>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patientEmergencyContact">Emergency Contact</label>
+          <input type="text" id="patientEmergencyContact" name="emergencyContact" placeholder="Name and phone number">
+        </div>
+
+        <div class="form-group">
+          <label for="patientAllergies">Known Allergies</label>
+          <textarea id="patientAllergies" name="allergies" rows="2" placeholder="List any known allergies..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="patientMedicalHistory">Medical History</label>
+          <textarea id="patientMedicalHistory" name="medicalHistory" rows="3" placeholder="Previous medical conditions, surgeries, etc..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="patientNotes">Notes</label>
+          <textarea id="patientNotes" name="notes" rows="2" placeholder="Additional notes..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelPatientBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitPatientBtn">Register Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Patient Details Modal -->
+  <div class="modal" id="patientDetailsModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="patientDetailsModalTitle">Patient Details</h3>
+        <button class="modal-close" id="closePatientDetailsModal">&times;</button>
+      </div>
+      <div class="tenant-details" id="patientDetailsContent">
+        <!-- Details will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- EMR / Clinical Notes Modal -->
+  <div class="modal" id="emrModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="emrModalTitle">Add Clinical Note</h3>
+        <button class="modal-close" id="closeEmrModal">&times;</button>
+      </div>
+      <form id="emrForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="visitDate">Visit Date *</label>
+            <input type="datetime-local" id="visitDate" name="visitDate" required>
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="visitType">Visit Type *</label>
+            <select id="visitType" name="visitType" required>
+              <option value="">Select Type</option>
+              <option value="consultation">Consultation</option>
+              <option value="follow-up">Follow-up</option>
+              <option value="emergency">Emergency</option>
+              <option value="procedure">Procedure</option>
+            </select>
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="chiefComplaint">Chief Complaint *</label>
+          <textarea id="chiefComplaint" name="chiefComplaint" rows="2" required placeholder="Patient's main complaint..."></textarea>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="clinicalNotes">Clinical Notes *</label>
+          <textarea id="clinicalNotes" name="clinicalNotes" rows="6" required placeholder="Detailed clinical notes, examination findings, diagnosis..."></textarea>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="diagnosis">Diagnosis</label>
+            <input type="text" id="diagnosis" name="diagnosis" placeholder="Primary diagnosis">
+          </div>
+          <div class="form-group">
+            <label for="prescribedMedications">Prescribed Medications</label>
+            <textarea id="prescribedMedications" name="prescribedMedications" rows="2" placeholder="List medications and dosages..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="emrNotes">Additional Notes</label>
+          <textarea id="emrNotes" name="notes" rows="3" placeholder="Any additional notes..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEmrBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitEmrBtn">Save Clinical Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create/Edit Appointment Modal -->
+  <div class="modal" id="appointmentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="appointmentModalTitle">Create Appointment</h3>
+        <button class="modal-close" id="closeAppointmentModal">&times;</button>
+      </div>
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label for="appointmentPatient">Patient *</label>
+          <select id="appointmentPatient" name="patientId" required>
+            <option value="">Select Patient</option>
+          </select>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appointmentDate">Date *</label>
+            <input type="date" id="appointmentDate" name="date" required>
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="appointmentTime">Time *</label>
+            <input type="time" id="appointmentTime" name="time" required>
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appointmentDoctor">Doctor/Provider *</label>
+            <input type="text" id="appointmentDoctor" name="doctor" required placeholder="Dr. John Doe">
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="appointmentType">Type *</label>
+            <select id="appointmentType" name="type" required>
+              <option value="">Select Type</option>
+              <option value="consultation">Consultation</option>
+              <option value="follow-up">Follow-up</option>
+              <option value="procedure">Procedure</option>
+              <option value="checkup">Checkup</option>
+            </select>
+            <span class="error-message"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="appointmentStatus">Status *</label>
+          <select id="appointmentStatus" name="status" required>
+            <option value="scheduled">Scheduled</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="appointmentNotes">Notes</label>
+          <textarea id="appointmentNotes" name="notes" rows="3" placeholder="Appointment notes..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAppointmentBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitAppointmentBtn">Create Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create/Edit Invoice Modal -->
+  <div class="modal" id="invoiceModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="invoiceModalTitle">Create Invoice</h3>
+        <button class="modal-close" id="closeInvoiceModal">&times;</button>
+      </div>
+      <form id="invoiceForm">
+        <div class="form-group">
+          <label for="invoicePatient">Patient *</label>
+          <select id="invoicePatient" name="patientId" required>
+            <option value="">Select Patient</option>
+          </select>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="invoiceDate">Invoice Date *</label>
+            <input type="date" id="invoiceDate" name="date" required>
+            <span class="error-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="invoiceDueDate">Due Date</label>
+            <input type="date" id="invoiceDueDate" name="dueDate">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Services/Items *</label>
+          <div id="invoiceItems">
+            <div class="invoice-item-row">
+              <input type="text" placeholder="Service/Item name" class="item-name" required>
+              <input type="number" placeholder="Quantity" class="item-quantity" value="1" min="1" required>
+              <input type="number" placeholder="Unit Price (₦)" class="item-price" min="0" step="0.01" required>
+              <span class="item-total">₦0</span>
+              <button type="button" class="btn btn-sm btn-danger" onclick="this.closest('.invoice-item-row').remove(); tenantManager.calculateInvoiceTotal();">×</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="tenantManager.addInvoiceItem()" style="margin-top: 8px;">+ Add Item</button>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="invoiceSubtotal">Subtotal</label>
+            <input type="text" id="invoiceSubtotal" readonly value="₦0.00">
+          </div>
+          <div class="form-group">
+            <label for="invoiceDiscount">Discount (₦)</label>
+            <input type="number" id="invoiceDiscount" name="discount" value="0" min="0" step="0.01" onchange="tenantManager.calculateInvoiceTotal()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="invoiceTotal">Total Amount (₦) *</label>
+          <input type="number" id="invoiceTotal" name="total" readonly required>
+          <span class="error-message"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="invoicePaymentMethod">Payment Method</label>
+            <select id="invoicePaymentMethod" name="paymentMethod">
+              <option value="">Not Paid</option>
+              <option value="cash">Cash</option>
+              <option value="card">Card</option>
+              <option value="transfer">Bank Transfer</option>
+              <option value="hmo">HMO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="invoiceStatus">Status *</label>
+            <select id="invoiceStatus" name="status" required>
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="partial">Partial</option>
+              <option value="overdue">Overdue</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="invoiceNotes">Notes</label>
+          <textarea id="invoiceNotes" name="notes" rows="2" placeholder="Invoice notes..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelInvoiceBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitInvoiceBtn">Create Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
+
